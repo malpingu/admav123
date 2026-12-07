@@ -34,6 +34,7 @@ FICHA.pericias.forEach(p=>{(groups[p.grupo||'Outras']=groups[p.grupo||'Outras']|
 $('pericias').innerHTML=Object.entries(groups).map(([g,list])=>{
   if(list.every(p=>p.grau===undefined)) return `<h3 class="grp">${esc(g)}</h3><div class="plist">${list.map(p=>'<span>'+esc(p.nome)+'</span>').join('')}</div>`;
   const rows=list.map(p=>{
+    if(p.attr===undefined) return `<tr><td class="skill-n">${esc(p.nome)}</td><td class="skill-a">—</td><td><span class="grade g${p.grau} ${p.grau?'':'gd0'}">${GRAUS[p.grau]}</span></td><td class="fin" title="bônus do grau + mod. do atributo">${sg(p.grau*2)}<small style="font:500 11px Inter"> + mod.</small></td></tr>`;
     const ids=[].concat(p.attr); let best=ids[0];
     ids.forEach(i=>{ if(att[i].final>att[best].final) best=i; });
     const total=p.grau*2+mod(att[best].final);

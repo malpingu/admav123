@@ -41,6 +41,7 @@
 <section id="habs" aria-label="Habilidades"></section>
 
 <h2 class="sec">Perícias</h2>
+<p class="note" style="margin-top:0">Bônus de rolagem = bônus do grau + 1 por cada 10 pontos finais no atributo. Graus: Destreinado +0 · Treinado +2 · Expert +4 · Mestre +6 · Lendário +8.</p>
 <div id="pericias"></div>
 
 <footer>Ficha de NPC · Avalon · edite os dados no bloco <code>FICHA</code> no final deste arquivo.</footer>
@@ -82,15 +83,15 @@ const FICHA = {
     { id:'ego', nome:'Ego',          base:1,  pct:0,  final:1  },
     { id:'sor', nome:'Sorte',        base:1,  pct:0,  final:1  }
   ],
-  // Sem grau/atributo informados: aparecem só como lista.
+  // Todas Treinadas. Sem atributo definido: o bônus é só o do grau (+2) + mod. do atributo que o ADM aplicar.
   pericias: [
-    { grupo:'Perícias', nome:'Ataque Desarmado' },
-    { grupo:'Perícias', nome:'Armadura' },
-    { grupo:'Perícias', nome:'Ladroagem' },
-    { grupo:'Perícias', nome:'Direção' },
-    { grupo:'Perícias', nome:'Conhecimento Criminoso' },
-    { grupo:'Perícias', nome:'Conhecimento Geral' },
-    { grupo:'Perícias', nome:'História do Chapéu' }
+    { grupo:'Perícias', nome:'Ataque Desarmado',       attr:['for','des'], grau:1 },
+    { grupo:'Perícias', nome:'Armadura',               attr:['con','for'], grau:1 },
+    { grupo:'Perícias', nome:'Ladroagem',              grau:1 },
+    { grupo:'Perícias', nome:'Direção',                grau:1 },
+    { grupo:'Perícias', nome:'Conhecimento Criminoso', grau:1 },
+    { grupo:'Perícias', nome:'Conhecimento Geral',     grau:1 },
+    { grupo:'Perícias', nome:'História do Chapéu',     grau:1 }
   ]
 };
 </script>
