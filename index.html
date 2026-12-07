@@ -4,206 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Siegvard, Number One · Ficha de Avalon</title>
+<title>NPCs de Avalon · Painel do ADM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cinzel+Decorative:wght@700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/ficha.css">
 <style>
-:root{--blue:#16224a;--blue2:#22346d;--gold:#e3b64a;--gold2:#c9972b;--red:#8c1c2b;--paper:#f3ead7;--paper2:#e7d3a8;--ink:#1d1a16;--muted:#5d5648;--hp:#a3262f;--mana:#2a5db0;--est:#2f7a45}
-*{box-sizing:border-box}
-html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{margin:0;color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;background:#d9cdb0 radial-gradient(circle at 20% 0,#efe4c8,#d9cdb0 70%)}
-h1,h2,h3{font-family:Cinzel,serif;margin:0}
-.banner{background:var(--blue);color:var(--gold);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);box-shadow:inset 0 0 0 3px var(--blue),inset 0 0 0 4px var(--gold);text-align:right;padding:8px 22px;font:700 22px Cinzel,serif;letter-spacing:4px;text-transform:uppercase;text-shadow:1px 1px 3px #000}
-.sheet{max-width:1000px;margin:0 auto;padding:18px 14px 50px}
-.hero{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-items:center;margin:18px 0 8px}
-@media(min-width:760px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
-.portrait{aspect-ratio:1/1;max-height:460px;width:100%;object-fit:cover;object-position:top;display:block;margin:0 auto;
- -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 6%,#000 88%,transparent 100%),linear-gradient(to right,transparent 0%,#000 8%,#000 92%,transparent 100%);-webkit-mask-composite:source-in;
- mask-image:linear-gradient(to bottom,transparent 0%,#000 6%,#000 88%,transparent 100%),linear-gradient(to right,transparent 0%,#000 8%,#000 92%,transparent 100%);mask-composite:intersect}
-.name{font:700 clamp(34px,6vw,54px)/1.05 'Cinzel Decorative',Cinzel,serif;color:var(--blue);text-shadow:2px 2px 0 rgba(227,182,74,.55);letter-spacing:1px}
-.epithet{font:500 15px Cinzel,serif;color:var(--red);letter-spacing:3px;text-transform:uppercase;padding-bottom:8px;margin:6px 0 10px;border-bottom:4px double var(--gold2)}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{background:var(--blue);color:var(--gold);font:600 12px Cinzel,serif;letter-spacing:2px;text-transform:uppercase;padding:5px 12px;border-radius:3px;border:1px solid var(--gold)}
-.chip.red{background:var(--red);color:#fff}
-.sec{font:700 19px Cinzel,serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold);background:var(--blue);padding:7px 34px 6px 14px;border-left:8px solid var(--red);border-bottom:2px solid var(--gold);clip-path:polygon(0 0,100% 0,calc(100% - 16px) 50%,100% 100%,0 100%);margin:26px 0 12px;text-shadow:1px 1px 2px #000;display:block}
-.vitals{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
-.vital{background:var(--blue);color:var(--paper);border-top:3px double var(--gold);border-bottom:3px double var(--gold);border-left:8px solid var(--red);border-right:8px solid var(--red);padding:10px 14px;box-shadow:3px 3px 10px rgba(22,34,74,.35)}
-.vital .lab{font:500 12px Cinzel,serif;letter-spacing:2px;text-transform:uppercase}
-.vital .val{font:700 30px Cinzel,serif;color:var(--gold);text-shadow:1px 1px 2px #000;line-height:1.2}
-.vital .val small{font-size:15px;color:var(--paper);font-weight:500}
-.meter{height:9px;background:rgba(255,255,255,.18);border-radius:5px;overflow:hidden;margin-top:6px}
-.meter i{display:block;height:100%;border-radius:5px}
-.v-hp i{background:var(--hp)}.v-mana i{background:#5b8fe0}.v-est i{background:#46a866}
-.defs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
-.def{background:var(--paper);border:2px solid var(--blue);border-left:8px solid var(--red);border-radius:4px;padding:10px 14px;text-align:center;box-shadow:3px 3px 10px rgba(22,34,74,.2)}
-.def .lab{font:700 12px Cinzel,serif;letter-spacing:2px;text-transform:uppercase;color:var(--blue)}
-.def .val{font:700 34px Cinzel,serif;color:var(--red);line-height:1.15}
-.def small{display:block;color:var(--muted);font-size:12px}
-table{width:100%;border-collapse:collapse;background:rgba(243,234,215,.7)}
-thead th{background:var(--blue);color:var(--gold);font:700 12px Cinzel,serif;letter-spacing:1px;text-transform:uppercase;padding:8px 6px;border-bottom:3px double var(--gold)}
-td,tbody th{padding:9px 8px;border-bottom:1px solid rgba(140,28,43,.3);text-align:center}
-tbody th{font:700 13px Cinzel,serif;text-transform:uppercase;letter-spacing:1px;color:var(--blue);text-align:left}
-tbody tr:nth-child(odd){background:rgba(227,182,74,.2)}
-td.fin{font:700 20px Cinzel,serif;color:var(--red)}
-td.mod{font-weight:600;color:var(--blue)}
-td.pc{font-size:13px;color:var(--muted)}
-td.skill-n{text-align:left;font-weight:600}
-td.skill-a{color:var(--muted);font-size:13px}
-tfoot td{font:700 14px Cinzel,serif;color:var(--blue);background:var(--paper2);border-top:2px solid var(--blue);border-bottom:none}
-.pts{display:inline-block;background:var(--paper2);border-left:6px solid var(--red);padding:5px 12px;margin-top:10px;font:600 13px Inter;border-radius:2px}
-.hab{background:var(--paper);border:2px solid var(--blue);border-left:8px solid var(--red);border-radius:4px;padding:10px 16px 12px;margin-bottom:12px;box-shadow:3px 3px 10px rgba(22,34,74,.2)}
-.hab h3{font-size:17px;letter-spacing:1px;color:var(--blue)}
-.hab .lv{font:700 12px Cinzel,serif;letter-spacing:1px;color:var(--red);text-transform:uppercase}
-.hab .tr{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
-.hab .tr span{background:var(--blue);color:var(--gold);font:600 11px Cinzel,serif;letter-spacing:1px;padding:2px 10px;border-radius:3px;border:1px solid var(--gold)}
-.hab .st{font-size:14px}.hab p{margin:6px 0 0}
-.grade{display:inline-block;min-width:92px;padding:2px 8px;border-radius:3px;font:600 12px Inter;border:1px solid var(--blue);color:var(--blue)}
-.g1{background:#fff7e0}.g2{background:#e8d7a0}.g3{background:#d7b95c}.g4{background:var(--blue);color:var(--gold)}
-.gd0{opacity:.6}
-.note{font-size:13px;color:var(--muted);background:var(--paper2);border-left:6px solid var(--red);padding:8px 12px;margin:10px 0 0;border-radius:2px}
-.legend{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:12px}
-h3.grp{font:700 13px Cinzel,serif;letter-spacing:2px;color:var(--red);text-transform:uppercase;margin:16px 0 4px}
-.scroll{overflow-x:auto}
-footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px}
-@media print{body{background:#fff}.sheet{padding:0}.banner{margin:0}}
+.busca{width:100%;padding:10px 14px;border:2px solid var(--blue);border-left:8px solid var(--red);border-radius:4px;background:var(--paper);font:500 15px Inter,sans-serif;color:var(--ink)}
+.lista{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:16px}
+.card{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;background:var(--paper);border:2px solid var(--blue);border-left:8px solid var(--red);border-radius:4px;padding:10px 14px;box-shadow:3px 3px 10px rgba(22,34,74,.2);transition:transform .12s}
+.card:hover,.card:focus-visible{transform:translateY(-2px);box-shadow:4px 6px 14px rgba(22,34,74,.35);outline:none}
+.card img{width:64px;height:64px;object-fit:cover;object-position:top;border-radius:50%;border:2px solid var(--gold2);background:#fff;flex:none}
+.card h2{font-size:17px;color:var(--blue);letter-spacing:1px;line-height:1.2}
+.card small{display:block;margin-top:3px;font:600 11px Cinzel,serif;letter-spacing:1px;text-transform:uppercase;color:var(--red)}
+.vazio{margin-top:16px;color:var(--muted)}
 </style>
 </head>
 <body>
-<div class="banner" id="banner"></div>
+<div class="banner">NPCs de Avalon</div>
 <main class="sheet">
-
-<section class="hero" aria-label="Apresentação">
-  <img class="portrait" id="portrait" alt="Retrato de Siegvard" onerror="this.style.display='none'">
-  <div>
-    <h1 class="name" id="nome"></h1>
-    <div class="epithet" id="epiteto"></div>
-    <div class="chips" id="chips"></div>
-  </div>
-</section>
-
-<h2 class="sec">Vitais</h2>
-<section class="vitals" id="vitals" aria-label="Pontos de vida, mana e estamina"></section>
-
-<h2 class="sec">Defesa</h2>
-<section class="defs" id="defs" aria-label="Defesas"></section>
-
-<h2 class="sec">Atributos</h2>
-<div class="scroll"><table>
-  <thead><tr><th style="text-align:left">Atributo</th><th>Base</th><th>Raça</th><th>Final</th><th>Bônus de rolagem</th></tr></thead>
-  <tbody id="attrs"></tbody>
-  <tfoot><tr><td style="text-align:left" colspan="1">Total</td><td id="totBase"></td><td colspan="3" id="totNote"></td></tr></tfoot>
-</table></div>
-<div class="pts" id="pts"></div>
-
-<h2 class="sec">Habilidades</h2>
-<section id="habs" aria-label="Habilidades"></section>
-<p class="note">Origem <b>Reencarnado</b>: acesso ao HUD, com inventário infinito e portátil e redistribuição de atributos uma vez por missão, apenas fora de combate.</p>
-
-<h2 class="sec">Perícias</h2>
-<p class="note" style="margin-top:0">Bônus de rolagem = bônus do grau + 1 por cada 10 pontos finais no atributo. Graus: Destreinado +0 · Treinado +2 · Expert +4 · Mestre +6 · Lendário +8. Perícias de ação complexa sem treino têm desvantagem e −5.</p>
-<div id="pericias"></div>
-
-<footer>Ficha de Avalon · feita para o Scribe/GitHub · edite os dados no bloco <code>FICHA</code> no final deste arquivo.</footer>
+<h2 class="sec">Painel do ADM</h2>
+<input class="busca" id="busca" type="search" placeholder="Buscar NPC pelo nome…" aria-label="Buscar NPC pelo nome" autocomplete="off">
+<nav class="lista" id="lista" aria-label="Lista de NPCs"></nav>
+<p class="vazio" id="vazio" hidden>Nenhum NPC encontrado.</p>
+<footer>Para adicionar um NPC: crie a página dele e acrescente uma linha na lista <code>NPCS</code> no final deste arquivo.</footer>
 </main>
-
 <script>
 /* ============================================================
-   FICHA — edite só este bloco. O resto da página se monta sozinho.
+   NPCS — um item por NPC. Acrescente novos no fim da lista.
+   img é opcional (miniatura redonda).
    ============================================================ */
-const FICHA = {
-  titulo: 'NPCS DE AVALON',
-  nome: 'Siegvard, Number One',
-  raca: 'Humano Elíseo',
-  origem: 'Reencarnado',
-  vidaBase: 100,
-  imagem: 'https://static.wikia.nocookie.net/fireemblem/images/4/49/Dimitri_Artwork_5Years.png/revision/latest/scale-to-width-down/1000?cb=20190612065022',
-  nivel: 9,
-  vitais: {
-    hp:   { atual: 890, max: 890 },
-    mana: { atual: 170, max: 170 },
-    est:  { atual: 360, max: 360 }
-  },
-  habilidades: [
-    { nome:'Hack Status', nivel:1, tracos:['REENCARNADO'],
-      desc:'Siegvard tem a capacidade de alocar com seu HUD até mesmo seus bônus de atributos raciais.' },
-    { nome:'Alocação de Emergência', nivel:1, tracos:['REENCARNADO'], custo:'UMA AÇÃO [A]',
-      desc:'Aloca seus atributos rapidamente com uma única ação.' },
-    { nome:'Raio Divino', nivel:1, tracos:['ELETRICIDADE'], custo:'100 de mana, TRÊS AÇÕES [AAA]', alcance:'DISTÂNCIA PADRÃO',
-      desc:'Um raio divino cai dos céus em distância padrão explodindo uma área igual a metade do alcance da habilidade e causando <b>200 de PODER</b> como dano elétrico.' }
-  ],
-  defesa: { fisica: 78, magica: 35, ca: 28 },   // Def. Física = 2×Con final · Def. Mágica = 5×Mag final · CA = 10 + nível + Armadura (Mestre +6, Con +3)
-  // base = pontos investidos; pct = bônus racial em %; final = valor final (já com raça)
-  atributos: [
-    { id:'for', nome:'Força',        base:30, pct:30,  final:39 },
-    { id:'des', nome:'Destreza',     base:10, pct:10,  final:11 },
-    { id:'mag', nome:'Magia',        base:10, pct:-30, final:7  },
-    { id:'con', nome:'Constituição', base:30, pct:30,  final:39 },
-    { id:'ego', nome:'Ego',          base:10, pct:-30, final:7  },
-    { id:'sor', nome:'Sorte',        base:20, pct:20,  final:24 }
-  ],
-  // Perícias: grau 0=Destreinado, 1=Treinado, 2=Expert, 3=Mestre, 4=Lendário
-  // attr: um id de atributo, ou uma lista (usa o maior). Acrescente as suas no fim da lista.
-  pericias: [
-    { grupo:'Ataque',     nome:'Armas Convencionais', attr:['for','des'], grau:1 },
-    { grupo:'Ataque',     nome:'Armas Balísticas',    attr:['for','des'], grau:0 },
-    { grupo:'Ataque',     nome:'Armas Tecno-mágicas', attr:['for','des'], grau:0 },
-    { grupo:'Ataque',     nome:'Ataques Desarmados',  attr:['for','des'], grau:1 },
-    { grupo:'Defesa',     nome:'Armadura',            attr:['con','for'], grau:3 },
-    { grupo:'Defesa',     nome:'Escudo ou Esquiva',   attr:['con','for','des'], grau:1 },
-    { grupo:'Magia',      nome:'Magia Arcana',        attr:['mag','ego'], grau:0 },
-    { grupo:'Magia',      nome:'Magia Elemental',     attr:['mag','ego'], grau:1 },
-    { grupo:'Magia',      nome:'Magia Divina/Profana',attr:['mag','sor'], grau:1 },
-    { grupo:'Magia',      nome:'Magia Caótica/Primal',attr:['mag','sor'], grau:0 },
-    { grupo:'Resistência',nome:'Mente',               attr:['ego','mag'], grau:1 },
-    { grupo:'Resistência',nome:'Corpo',               attr:['con','for'], grau:1 },
-    { grupo:'Resistência',nome:'Aura',                attr:['ego','mag'], grau:1 }
-    // Exemplo de perícia própria:
-    // { grupo:'Outras', nome:'Medicina', attr:'ego', grau:1 },
-  ]
-};
+const NPCS = [
+  { nome:'Akira Bonesaw',        sub:'Nível 4', href:'akira-bonesaw.html',        img:'assets/akira-bonesaw.webp' },
+  { nome:'Siegvard, Number One', sub:'Humano Elíseo · Nível 9', href:'siegvard-number-one.html' }
+];
 
-/* ---------------- render ---------------- */
-const $=id=>document.getElementById(id);
-const GRAUS=['Destreinado','Treinado','Expert','Mestre','Lendário'];
-const att=Object.fromEntries(FICHA.atributos.map(a=>[a.id,a]));
-const mod=v=>Math.floor(v/10);
-const sg=n=>(n>=0?'+':'')+n;
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
-document.title=FICHA.nome+' · Ficha de Avalon';
-$('banner').textContent=FICHA.titulo;
-$('nome').textContent=FICHA.nome;
-$('epiteto').textContent=[FICHA.raca,FICHA.origem,'Nível '+FICHA.nivel].filter(Boolean).join(' · ');
-if(FICHA.imagem){ $('portrait').src=FICHA.imagem; $('portrait').alt='Retrato de '+FICHA.nome; } else $('portrait').style.display='none';
-$('chips').innerHTML='<span class="chip">Vida Base '+FICHA.vidaBase+'</span><span class="chip">'+FICHA.atributos.reduce((a,x)=>a+x.base,0)+' pts de atributo</span>';
-
-const V=FICHA.vitais;
-const vit=(cls,lab,o)=>{const pct=Math.max(0,Math.min(100,o.max?o.atual/o.max*100:0));
-  return `<div class="vital v-${cls}"><div class="lab">${lab}</div><div class="val">${o.atual}${o.atual!==o.max?` <small>/ ${o.max}</small>`:''}</div><div class="meter" role="img" aria-label="${lab}: ${o.atual} de ${o.max}"><i style="width:${pct}%"></i></div></div>`};
-$('vitals').innerHTML=vit('hp','HP',V.hp)+vit('mana','Mana',V.mana)+vit('est','Estamina',V.est);
-
-const D=FICHA.defesa;
-$('defs').innerHTML=[['Def. Física',D.fisica,'2 × Constituição'],['Def. Mágica',D.magica,'5 × Magia'],['CA',D.ca,'10 + nível + perícias']]
-  .map(([l,v,s])=>`<div class="def"><div class="lab">${l}</div><div class="val">${v}</div><small>${s}</small></div>`).join('');
-
-$('attrs').innerHTML=FICHA.atributos.map(a=>`<tr><th scope="row">${esc(a.nome)}</th><td>${a.base}</td><td class="pc">${a.pct?sg(a.pct)+'%':'—'}</td><td class="fin">${a.final}</td><td class="mod">${sg(mod(a.final))}</td></tr>`).join('');
-const tot=FICHA.atributos.reduce((s,a)=>s+a.base,0), allowed=30+10*(FICHA.nivel-1);
-$('totBase').textContent=tot;
-$('totNote').textContent='';
-$('pts').textContent='Pontos: '+tot+' de '+allowed+' (30 iniciais + 10 por nível a partir do 2)';
-
-$('habs').innerHTML=FICHA.habilidades.map(a=>`<article class="hab"><h3>${esc(a.nome)}</h3><div class="lv">Habilidade ${a.nivel}</div><div class="tr">${a.tracos.map(t=>'<span>'+esc(t)+'</span>').join('')}</div>${a.custo?'<div class="st"><b>Custo</b> '+esc(a.custo)+'</div>':''}${a.alcance?'<div class="st"><b>Alcance</b> '+esc(a.alcance)+'</div>':''}<p>${a.desc}</p></article>`).join('');
-const groups={};
-FICHA.pericias.forEach(p=>{(groups[p.grupo||'Outras']=groups[p.grupo||'Outras']||[]).push(p)});
-$('pericias').innerHTML=Object.entries(groups).map(([g,list])=>{
-  const rows=list.map(p=>{
-    const ids=[].concat(p.attr); let best=ids[0];
-    ids.forEach(i=>{ if(att[i].final>att[best].final) best=i; });
-    const total=p.grau*2+mod(att[best].final);
-    return `<tr><td class="skill-n">${esc(p.nome)}</td><td class="skill-a">${ids.map(i=>att[i].nome.slice(0,3)).join(' / ')} <span aria-hidden="true">→</span> ${att[best].nome}</td><td><span class="grade g${p.grau} ${p.grau?'':'gd0'}">${GRAUS[p.grau]}</span></td><td class="fin">${sg(total)}</td></tr>`;
-  }).join('');
-  return `<h3 class="grp">${esc(g)}</h3><div class="scroll"><table><thead><tr><th style="text-align:left">Perícia</th><th>Atributo</th><th>Grau</th><th>Bônus</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-}).join('');
+const lista=document.getElementById('lista'), vazio=document.getElementById('vazio');
+function render(filtro){
+  const f=(filtro||'').trim().toLowerCase();
+  const itens=NPCS.filter(n=>n.nome.toLowerCase().includes(f)).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+  lista.innerHTML=itens.map(n=>`<a class="card" href="${esc(n.href)}">${n.img?`<img src="${esc(n.img)}" alt="" loading="lazy">`:''}<div><h2>${esc(n.nome)}</h2>${n.sub?`<small>${esc(n.sub)}</small>`:''}</div></a>`).join('');
+  vazio.hidden=itens.length>0;
+}
+document.getElementById('busca').addEventListener('input',e=>render(e.target.value));
+render('');
 </script>
 </body>
 </html>

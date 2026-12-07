@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Akira Bonesaw · NPC de Avalon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cinzel+Decorative:wght@700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/ficha.css">
+</head>
+<body>
+<div class="banner" id="banner"></div>
+<main class="sheet">
+<nav class="back"><a href="./">← Todos os NPCs</a></nav>
+
+<section class="hero" aria-label="Apresentação">
+  <img class="portrait" id="portrait" alt="Retrato" onerror="this.style.display='none'">
+  <div>
+    <h1 class="name" id="nome"></h1>
+    <div class="epithet" id="epiteto"></div>
+    <div class="chips" id="chips"></div>
+  </div>
+</section>
+
+<h2 class="sec">Vitais</h2>
+<section class="vitals" id="vitals" aria-label="Pontos de vida, mana e estamina"></section>
+
+<h2 class="sec">Defesa</h2>
+<section class="defs" id="defs" aria-label="Defesas"></section>
+
+<h2 class="sec">Atributos</h2>
+<div class="scroll"><table>
+  <thead><tr><th style="text-align:left">Atributo</th><th>Base</th><th>Raça</th><th>Final</th><th>Bônus de rolagem</th></tr></thead>
+  <tbody id="attrs"></tbody>
+  <tfoot><tr><td style="text-align:left" colspan="1">Total</td><td id="totBase"></td><td colspan="3" id="totNote"></td></tr></tfoot>
+</table></div>
+<div class="pts" id="pts"></div>
+
+<h2 class="sec">Habilidades</h2>
+<section id="habs" aria-label="Habilidades"></section>
+
+<h2 class="sec">Perícias</h2>
+<div id="pericias"></div>
+
+<footer>Ficha de NPC · Avalon · edite os dados no bloco <code>FICHA</code> no final deste arquivo.</footer>
+</main>
+
+<script>
+/* ============================================================
+   FICHA — edite só este bloco. O resto da página se monta sozinho.
+   ============================================================ */
+const FICHA = {
+  titulo: 'NPCS DE AVALON',
+  nome: 'Akira Bonesaw',
+  nivel: 4,
+  imagem: 'assets/akira-bonesaw.webp',
+  imagemCorpoInteiro: true,
+  imagemFundoBranco: true,
+  vitais: {
+    hp:   { atual: 235, max: 235 },
+    mana: { atual: 110, max: 110 },
+    est:  { atual: 260, max: 260 }
+  },
+  habilidades: [
+    { nome:'Chave de Braço', nivel:1, tracos:['MARCIAL','TRABALHO DURO','MUNDANO'],
+      custo:'25 de Estamina', alcance:'Toque', requisitos:'Humanoide de até 2.5m',
+      desc:'<i>Akira salta e agarra o braço do inimigo em uma chave, puxando e causando <b>50 de PODER</b> como dano físico. Se o inimigo possuir FORÇA inferior a dela, <b>DESLOQUE</b> o braço do inimigo, o inutilizando até que ele gaste UMA AÇÃO para colocá-lo no lugar.</i><br><i>Alternativamente, inicie um teste de FORvsFOR básico, se Akira vencer o teste, <b>QUEBRE</b> o braço do inimigo.</i>' },
+    { nome:'Bem no joelho!', nivel:1, tracos:['MARCIAL','MUNDANO'],
+      custo:'15 de Estamina', alcance:'Corpo a Corpo',
+      desc:'<i>Um chute no joelho do seu inimigo que causa <b>25 de PODER</b> como dano físico e reduz sua movimentação pela metade até o fim do combate. Não acumula.</i>' },
+    { nome:'Motoqueira', tipo:'Técnica', tracos:['MOTOQUEIRA'],
+      desc:'<i>Quando dirigindo sua moto, o deslocamento de seu veículo aumenta em 1.5×.</i>' }
+  ],
+  defesa: { fisica: 32, magica: 5, ca: 18 },
+  // base = pontos investidos; pct = bônus racial em %; final = valor final
+  atributos: [
+    { id:'for', nome:'Força',        base:19, pct:10, final:20 },
+    { id:'des', nome:'Destreza',     base:23, pct:10, final:25 },
+    { id:'mag', nome:'Magia',        base:1,  pct:0,  final:1  },
+    { id:'con', nome:'Constituição', base:15, pct:10, final:16 },
+    { id:'ego', nome:'Ego',          base:1,  pct:0,  final:1  },
+    { id:'sor', nome:'Sorte',        base:1,  pct:0,  final:1  }
+  ],
+  // Sem grau/atributo informados: aparecem só como lista.
+  pericias: [
+    { grupo:'Perícias', nome:'Ataque Desarmado' },
+    { grupo:'Perícias', nome:'Armadura' },
+    { grupo:'Perícias', nome:'Ladroagem' },
+    { grupo:'Perícias', nome:'Direção' },
+    { grupo:'Perícias', nome:'Conhecimento Criminoso' },
+    { grupo:'Perícias', nome:'Conhecimento Geral' },
+    { grupo:'Perícias', nome:'História do Chapéu' }
+  ]
+};
+</script>
+<script src="assets/ficha.js"></script>
+</body>
+</html>
