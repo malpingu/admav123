@@ -34,11 +34,11 @@ FICHA.pericias.forEach(p=>{(groups[p.grupo||'Outras']=groups[p.grupo||'Outras']|
 $('pericias').innerHTML=Object.entries(groups).map(([g,list])=>{
   if(list.every(p=>p.grau===undefined)) return `<h3 class="grp">${esc(g)}</h3><div class="plist">${list.map(p=>'<span>'+esc(p.nome)+'</span>').join('')}</div>`;
   const rows=list.map(p=>{
-    if(p.attr===undefined) return `<tr><td class="skill-n">${esc(p.nome)}</td><td class="skill-a">—</td><td><span class="grade g${p.grau} ${p.grau?'':'gd0'}">${GRAUS[p.grau]}</span></td><td class="fin" title="bônus do grau + mod. do atributo">${sg(p.grau*2)}<small style="font:500 11px Inter"> + mod.</small></td></tr>`;
-    const ids=[].concat(p.attr); let best=ids[0];
+    const semAttr=p.attr===undefined;
+    const ids=semAttr?FICHA.atributos.map(a=>a.id):[].concat(p.attr); let best=ids[0];
     ids.forEach(i=>{ if(att[i].final>att[best].final) best=i; });
     const total=p.grau*2+mod(att[best].final);
-    return `<tr><td class="skill-n">${esc(p.nome)}</td><td class="skill-a">${ids.map(i=>att[i].nome.slice(0,3)).join(' / ')} <span aria-hidden="true">→</span> ${att[best].nome}</td><td><span class="grade g${p.grau} ${p.grau?'':'gd0'}">${GRAUS[p.grau]}</span></td><td class="fin">${sg(total)}</td></tr>`;
+    return `<tr><td class="skill-n">${esc(p.nome)}</td><td class="skill-a">${semAttr?'Maior atributo':ids.map(i=>att[i].nome.slice(0,3)).join(' / ')} <span aria-hidden="true">→</span> ${att[best].nome}</td><td><span class="grade g${p.grau} ${p.grau?'':'gd0'}">${GRAUS[p.grau]}</span></td><td class="fin">${sg(total)}</td></tr>`;
   }).join('');
   return `<h3 class="grp">${esc(g)}</h3><div class="scroll"><table><thead><tr><th style="text-align:left">Perícia</th><th>Atributo</th><th>Grau</th><th>Bônus</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }).join('');
